@@ -1,88 +1,129 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>عيد ميلاد سعيد 💜</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09051b"><title>For Basmala 💜</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#07031a;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:#fff;touch-action:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#hint{position:fixed;top:9%;width:100%;text-align:center;font-size:1.15rem;color:#d9c2ff;text-shadow:0 0 14px #9b5cff;transition:opacity 1s;pointer-events:none;padding:0 20px;line-height:1.7}
-#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh !important;text-align:center;padding:24px;opacity:0;transition:opacity 2.5s;pointer-events:none}
-#msg.show{opacity:1}
-#msg h1{font-size:clamp(2rem,8vw,3.4rem);color:#f0e1ff;text-shadow:0 0 22px #b57bff,0 0 50px #7b3fe4;margin-bottom:.4em}
-#msg p{font-size:clamp(1.05rem,4.2vw,1.5rem);line-height:1.9;max-width:520px;color:#e8d8ff;text-shadow:0 0 12px #7b3fe4}
-#msg small{margin-top:1.2em;font-size:1rem;color:#bda0ee}
-#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#07031aee;z-index:5;text-align:center;gap:18px;transition:opacity .8s}
-#start button{font:inherit;font-size:1.2rem;padding:14px 34px;border-radius:40px;border:1px solid #b57bff;background:#3a1a7a;color:#fff;box-shadow:0 0 24px #8a4dff;cursor:pointer}
-#start div{font-size:1.4rem;color:#d9c2ff}
-</style></head><body>
-<canvas id="c"></canvas>
-<div id="hint">حرّك السهم ووصّله للنجمة المضيئة ✨</div>
-<div id="msg"><h1>كل سنة وإنتِ طيبة، [اسمها] 💜</h1><p>[مكان الرسالة: هنا هنكتب كلام جميل ليها في عيد ميلادها]</p><small>12 / 12</small></div>
-<div id="start"><div>🌙 في حاجة مستنياكي...</div><button id="go">ابدئي</button></div>
-<audio id="a" loop preload="auto"></audio>
-<script src="ch0.js"></script>
-<script src="ch1.js"></script>
-<script src="ch2.js"></script>
-<script src="ch3.js"></script>
-<script src="ch4.js"></script>
-<script src="ch5.js"></script>
-<script src="ch6.js"></script>
-<script src="ch7.js"></script>
-<script>document.getElementById("a").src="data:audio/mpeg;base64,"+window.__A;</script>
+:root{--bg:#09051b;--violet:#a879ff;--soft:#e9dcff;--muted:#b9a5d8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:Tahoma,"Segoe UI",sans-serif}body{overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.moon{position:fixed;z-index:0;width:72px;height:72px;top:9%;left:12%;border-radius:50%;background:#f0dcff;box-shadow:0 0 25px #c28aff,0 0 80px #8e52dd;clip-path:ellipse(48% 50% at 40% 50%);animation:moonDrift 18s ease-in-out infinite alternate}
+@keyframes moonDrift{to{transform:translate(45px,22px)}}
+.topbar{position:fixed;z-index:20;top:18px;right:18px;display:flex;align-items:center;gap:10px}
+.menuBtn{width:48px;height:48px;border:1px solid #a879ff88;border-radius:15px;background:#170d2ddd;color:white;font-size:25px;cursor:pointer;box-shadow:0 0 22px #8e52dd33}
+.brand{font-size:12px;letter-spacing:2px;color:#d8c4fa;text-shadow:0 0 12px #a879ff}
+.drawer{position:fixed;z-index:19;top:76px;right:18px;width:min(270px,calc(100vw - 36px));padding:12px;border:1px solid #9d72d966;border-radius:20px;background:#120a25f5;backdrop-filter:blur(18px);box-shadow:0 18px 60px #0009;display:none}
+.drawer.open{display:grid;gap:8px}.drawer button{border:0;border-radius:12px;padding:14px;text-align:right;color:#eee4ff;background:#25143f;cursor:pointer;font:inherit}.drawer button:hover{background:#45236d}
+.page{position:relative;z-index:1;min-height:100svh;display:none;align-items:center;justify-content:center;padding:100px 22px 36px}.page.active{display:flex}
+.panel{width:min(760px,100%);text-align:center;padding:clamp(22px,5vw,48px);border:1px solid #b78cff44;border-radius:28px;background:linear-gradient(145deg,#1b1039cc,#0d0820dd);box-shadow:0 0 60px #6d35b533, inset 0 0 35px #a879ff0b;backdrop-filter:blur(9px)}
+.eyebrow{color:#c7a6ff;letter-spacing:3px;font-size:12px;text-transform:uppercase}.title{font-size:clamp(28px,6vw,48px);margin:12px 0;color:#f0e5ff;text-shadow:0 0 25px #a879ff88}.sub{color:#c8b7e1;line-height:2;font-size:16px}
+.btn{border:1px solid #c59bff99;border-radius:30px;padding:12px 25px;color:white;background:linear-gradient(100deg,#6034a0,#9a65d7);box-shadow:0 0 25px #945be655;cursor:pointer;font:inherit;margin:8px}.btn:active{transform:scale(.97)}
+#game{display:block;width:min(600px,100%);height:min(430px,52vh);margin:20px auto 8px;border:1px solid #a879ff55;border-radius:22px;background:radial-gradient(ellipse at 50% 20%,#43246c55,transparent 60%),#0b071c99;touch-action:none}
+.hint{font-size:14px;color:#d9c9f2;line-height:1.9}
+.message{max-width:620px;margin:22px auto 0;font-size:clamp(15px,2.5vw,18px);line-height:2.15;color:#eee4ff}.message p{margin:0 0 14px}.en{direction:ltr;display:block;color:#d7c2ff;font-style:italic}
+.birthday-mark{font-size:58px;filter:drop-shadow(0 0 18px #ba83ff);margin:10px}
+#secretForm{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px auto}
+#password{width:min(300px,100%);padding:14px 18px;border-radius:14px;border:1px solid #a879ff88;background:#0b071c;color:white;text-align:center;font:inherit;outline:none}
+#error{min-height:24px;color:#ffb5d0;font-size:13px}
+#reveal{display:none;width:100%;max-width:950px}.tree-area{height:260px;position:relative;display:grid;place-items:center;overflow:hidden}
+.tree-svg{width:min(360px,80vw);height:250px;overflow:visible;filter:drop-shadow(0 0 12px #d78cff66)}
+.branch{fill:none;stroke:#d7b0ff;stroke-width:7;stroke-linecap:round;stroke-dasharray:700;stroke-dashoffset:700;animation:drawTree 4s ease forwards}
+@keyframes drawTree{to{stroke-dashoffset:0}}
+.blossom{opacity:0;animation:pop 1s ease 3.3s forwards}@keyframes pop{to{opacity:1}}
+.cup{font-size:52px;position:relative;display:block;margin:8px auto 0;cursor:pointer;transition:transform .35s;filter:drop-shadow(0 0 15px #d9b6ff);background:none;border:0}
+.cup:hover{transform:scale(1.12)}.cup-note{color:#d7c3f4;font-size:13px}
+#balcony{display:none;width:100%;min-height:470px;grid-template-columns:1fr 1.15fr;gap:24px;align-items:center;text-align:right}
+.balcony-art{height:430px;position:relative;overflow:hidden;border-radius:22px;border:1px solid #a879ff55;background:linear-gradient(#09071c22,#09071caa),radial-gradient(ellipse at 60% 30%,#6f43a1 0,#20133e 45%,#080617 80%);display:flex;align-items:flex-end;justify-content:center}
+.balcony-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 18%,#fff 0 1px,transparent 2px),radial-gradient(circle at 75% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 43% 12%,#d8baff 0 1px,transparent 2px),radial-gradient(circle at 85% 45%,#fff 0 1px,transparent 2px);background-size:110px 100px;opacity:.8}
+.balcony-art:after{content:"";position:absolute;bottom:0;width:100%;height:18%;background:linear-gradient(transparent,#080613);border-top:3px solid #8c65ae}
+.silhouette{position:relative;z-index:2;width:125px;height:255px;margin-bottom:42px;filter:drop-shadow(0 0 15px #b88cff55)}
+.silhouette .head{position:absolute;top:0;left:43px;width:48px;height:58px;border-radius:48% 48% 43% 43%;background:#080611}
+.silhouette .hair{position:absolute;top:2px;left:34px;width:65px;height:95px;border-radius:48% 48% 40% 40%;background:#070510}
+.silhouette .body{position:absolute;top:55px;left:22px;width:92px;height:170px;background:#080611;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
+.silhouette .arm{position:absolute;top:80px;left:4px;width:28px;height:130px;background:#080611;transform:rotate(8deg);border-radius:20px}
+.letter{padding:20px 4px}.letter h2{color:#e9d8ff;font-size:clamp(24px,4vw,34px)}.letter p{color:#e7dcf7;line-height:2.15;font-size:15px;margin:12px 0}.signature{color:#c9a7fa;font-style:italic;direction:ltr;text-align:left}
+#toast{position:fixed;z-index:30;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:30px;background:#21123c;color:#e9dcff;border:1px solid #a879ff66;display:none;font-size:13px}
+@media(max-width:700px){#balcony{grid-template-columns:1fr;gap:8px}.balcony-art{height:300px;order:0}.silhouette{transform:scale(.8);transform-origin:bottom}.letter{order:1;text-align:center;padding:12px 4px}.letter p{font-size:14px}.tree-area{height:220px}.topbar{top:12px;right:12px}.drawer{top:68px;right:12px}}
+</style></head>
+<body>
+<canvas id="sky"></canvas><div class="moon"></div>
+<div class="topbar"><button class="menuBtn" id="menuBtn" aria-label="فتح القائمة">☰</button><span class="brand">BASMALA • A LITTLE UNIVERSE</span></div>
+<nav class="drawer" id="drawer">
+<button data-page="gamePage">✦ Star Hunt — اللعبة</button><button data-page="birthdayPage">💜 Birthday Surprise — الهدية</button><button data-page="secretPage">☾ One Little Secret — السر</button>
+</nav>
+<main>
+<section class="page active" id="gamePage"><div class="panel">
+<div class="eyebrow">LEVEL 01 • A LITTLE GAME</div><h1 class="title">Find the shining star ✨</h1><p class="sub">حرّكي السهم ووصّليه للنجمة المضيئة… يمكن وراها حاجة حلوة مستنياكي.</p>
+<canvas id="game" width="600" height="430"></canvas><p class="hint">اسحبي السهم بإصبعك أو استخدمي الأسهم من الكيبورد.</p>
+<button class="btn" id="skipGame">مش عارفة أوصلها؟</button></div></section>
+<section class="page" id="birthdayPage"><div class="panel">
+<div class="eyebrow">A DAY MADE A LITTLE BRIGHTER</div><div class="birthday-mark">🎂</div><h1 class="title">Happy Birthday, Basmala! 💜</h1>
+<div class="message">
+<p>كل سنة وإنتِ طيبة يا بسملة، ويا رب سنتك الجديدة تكون مليانة ضحك وراحة بال وحاجات حلوة شبه قلبك.</p>
+<p>I hope life keeps giving you reasons to smile, even on the days when things feel a little heavy.</p>
+<p>وعايزك تعرفي إن مهما الأيام اتغيرت أو بقت صعبة، هتلاقي حد في صفك، يسمعك ويشجعك ويقف جنبك من غير ما تحتاجي تطلبي.</p>
+<p class="en">I'll always be cheering for you, wishing you the best, and reminding you how much good you deserve.</p>
+<p>خليكي دايمًا زي ما إنتِ، بتفاصيلك وضحكتك وروحك الحلوة. Keep shining. ✨</p>
+</div><button class="btn" id="toSecret">في حاجة تانية مستنياكي… 🌙</button></div></section>
+<section class="page" id="secretPage"><div class="panel" id="lock">
+<div class="eyebrow">LEVEL 03 • JUST BETWEEN US</div><h1 class="title">One Little Secret 🌙</h1><p class="sub">في ذكرى صغيرة… يمكن تكون عادية عندك، بس أنا فاكرها كويس.<br>What was the hallway like?</p>
+<form id="secretForm"><input id="password" type="password" placeholder="اكتبي كلمة السر هنا" autocomplete="off"><button class="btn" type="submit">Unlock ✨</button></form><div id="error"></div>
+<p class="hint">A little memory is the key.</p></div>
+<div id="reveal">
+<div class="eyebrow">A MEMORY TURNED INTO A LITTLE WORLD</div><h1 class="title">A cup of calm ☕</h1>
+<div class="tree-area">
+<svg class="tree-svg" viewBox="0 0 360 260" aria-label="شجرة تتكون">
+<path class="branch" d="M180 255 C176 205 190 170 174 132 C160 100 126 88 98 57 M177 174 C205 140 226 115 260 92 M174 145 C148 118 150 82 146 48 M186 193 C220 176 244 166 280 151 M173 210 C142 184 110 178 75 162"/>
+<g class="blossom" fill="#e9bfff"><circle cx="98" cy="57" r="8"/><circle cx="260" cy="92" r="9"/><circle cx="146" cy="48" r="8"/><circle cx="280" cy="151" r="7"/><circle cx="75" cy="162" r="8"/><circle cx="118" cy="80" r="6"/><circle cx="230" cy="120" r="7"/></g>
+</svg></div>
+<p class="sub">A little chamomile break?</p><button class="cup" id="cup" aria-label="كوباية بابونج">🍵</button><p class="cup-note" id="cupNote">اضغطي على الكوباية ☕</p>
+<div id="balcony">
+<div class="balcony-art"><div class="silhouette"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div></div></div>
+<article class="letter">
+<div class="eyebrow">SOMETHING I WANTED YOU TO KNOW</div><h2>A Little Confession 💜</h2>
+<p>يمكن مكنتش مخطط إن الموضوع يوصل لكده، ويمكن حاولت أقنع نفسي إنه مجرد إعجاب عابر… بس الحقيقة إني وقعت.</p>
+<p>بحب تفاصيلك الصغيرة؛ طريقة كلامك، ضحكتك، تعبيراتك، وروحك اللي بتخليكي مختلفة من غير ما تحاولي.</p>
+<p>فاكرة أول ضحكة؟ اليوم اللي سألتك فيه إذا كانت ليا، وقلتيلي إنها لحد ورايا… مع إن الطرقة كانت فاضية أصلًا؟ 😂 يمكن كان موقف عادي بالنسبالك، بس أنا فاكره لحد دلوقتي.</p>
+<p>حاولت ما أقعش، وحاولت أتعامل مع إحساسي كأنه هيعدّي… بس في الآخر، لقيت نفسي بحبك بكل التفاصيل دي.</p>
+<p class="en">I fell for you — not just one thing, but all the little things that make you, you.</p>
+<p>مش بقولك الكلام ده عشان أطلب منك رد، ولا عشان أحطك في موقف. بس حبيت تكوني عارفة اللي جوايا، بكل هدوء وصدق.</p>
+<p class="en">Some feelings are simply too beautiful to keep unspoken.</p>
+<div class="signature">— Someone who remembers the empty hallway.</div>
+</article></div>
+</div>
+</section></main>
+<div id="toast"></div>
+<audio id="music" loop preload="auto"></audio>
+<script src="ch0.js"></script><script src="ch1.js"></script><script src="ch2.js"></script><script src="ch3.js"></script><script src="ch4.js"></script><script src="ch5.js"></script><script src="ch6.js"></script><script src="ch7.js"></script>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d');
-let W,H,D=Math.min(devicePixelRatio||1,2);
-function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
-rs();addEventListener('resize',rs);
-const N=240,stars=[];
-for(let i=0;i<N;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,p:Math.random()*6.28,s:Math.random()*2+.8,tx:0,ty:0,vx:0,vy:0});
-let state='intro',goal={x:0,y:0},ar={x:0,y:0,a:-Math.PI/2},trail=[],gather=0,msgShown=false,drag=false,keys={};
-function setGoal(){goal.x=W/2;goal.y=H*.24;ar.x=W/2;ar.y=H*.78}
-setGoal();addEventListener('resize',()=>{if(state=='play')setGoal()});
-function heartPts(){const cx=W/2,cy=H*.31,sc=Math.min(W*.9,H*.5)/34;
- return stars.map((s,i)=>{const t=i/N*6.2832;const r=i%3?1:Math.sqrt(Math.random());
- const hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
- return[cx+hx*sc*(.15+.85*r),cy+hy*sc*(.15+.85*r)]})}
-function move(px,py){ if(state!='play')return;const dx=px-ar.x,dy=py-ar.y;if(Math.hypot(dx,dy)>2)ar.a=Math.atan2(dy,dx);ar.x=px;ar.y=py;trail.push([px,py]);if(trail.length>40)trail.shift();
- if(Math.hypot(ar.x-goal.x,ar.y-goal.y)<34)win()}
-c.addEventListener('pointerdown',e=>{drag=true;move(e.clientX,e.clientY)});
-c.addEventListener('pointermove',e=>{if(drag)move(e.clientX,e.clientY)});
-addEventListener('pointerup',()=>drag=false);
-addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>keys[e.key]=0);
-function win(){state='gather';gather=0;const p=heartPts();stars.forEach((s,i)=>{s.tx=p[i][0];s.ty=p[i][1]});
- document.getElementById('hint').style.opacity=0;setTimeout(()=>{document.getElementById('msg').classList.add('show')},3200)}
-document.getElementById('go').onclick=()=>{const a=document.getElementById('a');a.volume=.25;a.play().catch(()=>{});
- const s=document.getElementById('start');s.style.opacity=0;setTimeout(()=>s.remove(),800);state='play'};
-// moon
-function moon(t){const mx=((t*.012+W*.7)%(W+200))-100,my=H*.14+Math.sin(t*.0004)*20,R=Math.min(W,H)*.085;
- const g=x.createRadialGradient(mx,my,R*.5,mx,my,R*3);g.addColorStop(0,'rgba(170,110,255,.45)');g.addColorStop(1,'rgba(170,110,255,0)');
- x.fillStyle=g;x.fillRect(mx-R*3,my-R*3,R*6,R*6);
- x.save();x.beginPath();x.arc(mx,my,R,0,6.2832);x.clip();x.fillStyle='#c59bff';x.shadowColor='#a66bff';x.shadowBlur=30;
- x.beginPath();x.rect(mx-R*2,my-R*2,R*4,R*4);x.arc(mx+R*.42,my-R*.12,R*.88,0,6.2832);x.fill('evenodd');x.restore()}
-function arrow(){x.save();x.translate(ar.x,ar.y);x.rotate(ar.a);x.shadowColor='#c59bff';x.shadowBlur=18;x.fillStyle='#f3e8ff';
- x.beginPath();x.moveTo(20,0);x.lineTo(-14,-13);x.lineTo(-6,0);x.lineTo(-14,13);x.closePath();x.fill();x.restore()}
-let last=0;
-function frame(t){const dt=Math.min((t-last)/16.7,3);last=t;
- const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a0424');bg.addColorStop(.6,'#1b0b45');bg.addColorStop(1,'#34136b');x.fillStyle=bg;x.fillRect(0,0,W,H);
- moon(t);
- for(const s of stars){
-  if(state=='gather'){const k=.025*dt;s.x+=(s.tx-s.x)*k;s.y+=(s.ty-s.y)*k}
-  const a=.5+.5*Math.sin(t*.002*s.s+s.p);x.globalAlpha=.35+.65*a;x.fillStyle=state=='gather'?'#e6d2ff':'#fff';
-  x.shadowColor='#b57bff';x.shadowBlur=state=='gather'?10:5;x.beginPath();x.arc(s.x,s.y,s.r*(state=='gather'?1.2:1),0,6.2832);x.fill()}
- x.globalAlpha=1;x.shadowBlur=0;
- if(state=='gather'){const pulse=1+.03*Math.sin(t*.004);}
- if(state=='play'){
-  const sp=5*dt;if(keys.ArrowLeft)move(ar.x-sp,ar.y);if(keys.ArrowRight)move(ar.x+sp,ar.y);if(keys.ArrowUp)move(ar.x,ar.y-sp);if(keys.ArrowDown)move(ar.x,ar.y+sp);
-  // goal
-  const pr=22+4*Math.sin(t*.006);const g=x.createRadialGradient(goal.x,goal.y,2,goal.x,goal.y,pr*2.4);g.addColorStop(0,'#fff');g.addColorStop(.3,'#d8b4ff');g.addColorStop(1,'rgba(160,90,255,0)');
-  x.fillStyle=g;x.beginPath();x.arc(goal.x,goal.y,pr*2.4,0,6.2832);x.fill();
-  x.strokeStyle='#e9d5ff';x.lineWidth=2;x.beginPath();x.arc(goal.x,goal.y,pr,0,6.2832);x.stroke();
-  // trail
-  x.strokeStyle='rgba(197,155,255,.5)';x.lineWidth=3;x.lineCap='round';x.beginPath();trail.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
-  arrow()}
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-if(location.hash=='#play'||location.hash=='#end'){document.getElementById('start').remove();state='play';if(location.hash=='#play'){ar.x=W*.45;ar.y=H*.5;for(let i=0;i<30;i++)trail.push([W/2-i*3,H*.78-i*8])}}
-if(location.hash=='#end'){setTimeout(()=>{ar.x=goal.x;ar.y=goal.y;win();stars.forEach(q=>{q.x=q.tx;q.y=q.ty});document.getElementById('hint').style.display='none';const m=document.getElementById('msg');m.style.transition='none';m.classList.add('show')},300)}
+(()=> {
+const $=id=>document.getElementById(id),audio=$('music');
+try{if(window.__A)audio.src='data:audio/mpeg;base64,'+window.__A}catch(e){}
+const drawer=$('drawer');$('menuBtn').onclick=()=>drawer.classList.toggle('open');
+function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));drawer.classList.remove('open');}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+$('toSecret').onclick=()=>page('secretPage');
+function startMusic(){audio.volume=.28;audio.play().catch(()=>{});document.removeEventListener('pointerdown',startMusic)}
+document.addEventListener('pointerdown',startMusic,{once:true});
+const sky=$('sky'),sx=sky.getContext('2d');let sw,sh,stars=[];
+function resizeSky(){sw=sky.width=innerWidth*devicePixelRatio;sh=sky.height=innerHeight*devicePixelRatio;sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:170},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.5,p:Math.random()*6.28,s:.5+Math.random()*1.5}))}
+resizeSky();addEventListener('resize',resizeSky);
+function skyFrame(t){sx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){sx.globalAlpha=.35+.55*(.5+.5*Math.sin(t*.001*s.s+s.p));sx.fillStyle='#e9d7ff';sx.shadowColor='#a879ff';sx.shadowBlur=8;sx.beginPath();sx.arc(s.x,s.y,s.r,0,Math.PI*2);sx.fill()}sx.globalAlpha=1;sx.shadowBlur=0;requestAnimationFrame(skyFrame)}requestAnimationFrame(skyFrame);
+// Star-hunt mini game
+const cv=$('game'),cx=cv.getContext('2d');let pos={x:300,y:350},target={x:300,y:90},playing=true,won=false,trail=[];
+function drawGame(t){cx.clearRect(0,0,600,430);cx.fillStyle='#0b071c';cx.fillRect(0,0,600,430);
+for(let i=0;i<35;i++){let x=(i*97)%600,y=(i*61)%430;cx.globalAlpha=.25+.5*(.5+.5*Math.sin(t*.002+i));cx.fillStyle='#e9d7ff';cx.fillRect(x,y,2,2)}cx.globalAlpha=1;
+let glow=cx.createRadialGradient(target.x,target.y,2,target.x,target.y,48);glow.addColorStop(0,'#fff');glow.addColorStop(.25,'#e4c7ff');glow.addColorStop(1,'#a879ff00');cx.fillStyle=glow;cx.beginPath();cx.arc(target.x,target.y,48,0,7);cx.fill();cx.font='34px serif';cx.textAlign='center';cx.fillText('✦',target.x,target.y+11);
+cx.strokeStyle='#cba6ff88';cx.lineWidth=3;cx.beginPath();trail.forEach((p,i)=>i?cx.lineTo(p.x,p.y):cx.moveTo(p.x,p.y));cx.stroke();
+cx.save();cx.translate(pos.x,pos.y);cx.rotate(-Math.PI/2);cx.fillStyle='#fff';cx.shadowColor='#bb8cff';cx.shadowBlur=18;cx.beginPath();cx.moveTo(20,0);cx.lineTo(-13,-11);cx.lineTo(-7,0);cx.lineTo(-13,11);cx.closePath();cx.fill();cx.restore();requestAnimationFrame(drawGame)}requestAnimationFrame(drawGame);
+function movePointer(e){if(!playing||won)return;let r=cv.getBoundingClientRect();pos.x=(e.clientX-r.left)*600/r.width;pos.y=(e.clientY-r.top)*430/r.height;trail.push({...pos});if(trail.length>22)trail.shift();if(Math.hypot(pos.x-target.x,pos.y-target.y)<42)winGame()}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);movePointer(e)});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')movePointer(e)});
+function winGame(){if(won)return;won=true;playing=false;for(let i=0;i<stars.length;i++){stars[i].x=innerWidth/2+(Math.random()-.5)*80;stars[i].y=innerHeight*.35+(Math.random()-.5)*80}toast('جمعتِ النجمة! الهدية وصلت 💜');setTimeout(()=>page('birthdayPage'),1800)}
+$('skipGame').onclick=winGame;
+function toast(s){let el=$('toast');el.textContent=s;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}
+// Secret lock and cup sequence
+$('secretForm').onsubmit=e=>{e.preventDefault();let v=$('password').value.trim().replace(/[أإآ]/g,'ا').replace(/\s+/g,'');if(v==='الطرقةالفاضية'||v==='الطرقهالفاضيه'){ $('lock').style.display='none';$('reveal').style.display='block';toast('الذكرى لسه عايشة… 💜')}else{$('error').textContent='مش دي الذكرى… فكّري في الطرقة تاني 😉'}};
+let attempts=0;const cup=$('cup');
+cup.onclick=()=>{attempts++;if(attempts<3){cup.style.transform=attempts===1?'translateX(90px) rotate(18deg)':'translateX(-90px) rotate(-18deg)';$('cupNote').textContent=attempts===1?'قريبة… بس الكوباية هربت! 😂':'مش سهلة أهي… جربي مرة كمان';setTimeout(()=>cup.style.transform='',500)}else{$('cupNote').textContent='';cup.style.display='none';$('balcony').style.display='grid';document.querySelector('.tree-area').style.display='none';document.querySelector('#reveal .sub').style.display='none';document.querySelector('#reveal .eyebrow').textContent='A LITTLE WORLD JUST FOR YOU';document.querySelector('#reveal .title').textContent='Under the same stars 🌙';}}
+})();
 </script></body></html>
