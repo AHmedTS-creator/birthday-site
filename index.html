@@ -20,7 +20,16 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="hint">حرّك السهم ووصّله للنجمة المضيئة ✨</div>
 <div id="msg"><h1>كل سنة وإنتِ طيبة، [اسمها] 💜</h1><p>[مكان الرسالة: هنا هنكتب كلام جميل ليها في عيد ميلادها]</p><small>12 / 12</small></div>
 <div id="start"><div>🌙 في حاجة مستنياكي...</div><button id="go">ابدئي</button></div>
-<audio id="a" src="song.mp3" loop preload="auto"></audio>
+<audio id="a" loop preload="auto"></audio>
+<script src="ch0.js"></script>
+<script src="ch1.js"></script>
+<script src="ch2.js"></script>
+<script src="ch3.js"></script>
+<script src="ch4.js"></script>
+<script src="ch5.js"></script>
+<script src="ch6.js"></script>
+<script src="ch7.js"></script>
+<script>document.getElementById("a").src="data:audio/mpeg;base64,"+window.__A;</script>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');
 let W,H,D=Math.min(devicePixelRatio||1,2);
