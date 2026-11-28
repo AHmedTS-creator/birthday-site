@@ -145,7 +145,7 @@ body{overflow-x:hidden}
   <div class="panel" id="lock">
     <div class="eyebrow">LEVEL 03 • JUST BETWEEN US</div>
     <h1 class="title">One Little Secret 🌙</h1>
-    <p class="sub">في ذكرى صغيرة… يمكن تكون عادية عندك، بس أنا فاكرها كويس.<br>What was the hallway like?</p>
+    <p class="sub">في ذكرى صغيرة… يمكن تكون عادية عندك، بس أنا فاكرها كويس.<br>Where was the hallway?</p>
     <!-- type="text" (not password): Arabic keyboards behave badly with password fields -->
     <form id="secretForm">
       <input id="password" type="text" placeholder="اكتبي كلمة السر هنا" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -507,7 +507,7 @@ const norm = s => s.toLowerCase()
 $('secretForm').onsubmit = e => {
   e.preventDefault();
   const v = norm($('password').value);
-  if (v.includes('فاضي') || v.includes('empty')) {
+  if (v.includes('التاني') || v.includes('الثاني') || v.includes('دورتاني')) {
     $('lock').style.display = 'none';
     $('reveal').style.display = 'block';
     toast('الذكرى لسه عايشة… 💜'); growTree();
