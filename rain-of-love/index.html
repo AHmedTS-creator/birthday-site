@@ -108,7 +108,7 @@
     .rain-heading p { color: #cbbbe0; font-size: 13px; margin: 0; line-height: 1.8; }
     .progress-wrap { position: relative; z-index: 4; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #d9c9ef; font-size: 12px; }
     .progress-track { width: 112px; height: 5px; background: rgba(255,255,255,.13); border-radius: 20px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #bd9bea, #f1c9e9); border-radius: inherit; transition: width .35s ease; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #bd9bea, #f1c9e9); border-radius: inherit; transition: width .35s ease; }\n    .sound-chip { border: 1px solid rgba(224,204,255,.22); border-radius: 999px; background: rgba(255,255,255,.05); color: #ddccef; padding: 4px 9px; font-size: 10px; cursor: pointer; }
     .cloud-wrap { position: relative; z-index: 3; width: min(390px, 84vw); height: 190px; margin-top: 14px; flex: 0 0 auto; }
     .cloud {
       position: absolute; left: 50%; top: 35px; transform: translateX(-50%);
@@ -261,7 +261,7 @@
           <p>Some things are better felt than said... so I made them rain.</p>
           <div class="progress-wrap">
             <span id="progressText">0 / 30 discovered</span>
-            <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span>
+            <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span><button class="sound-chip" id="rainSoundBtn" aria-pressed="false">♫ Sound off</button>
           </div>
         </header>
         <div class="cloud-wrap" aria-hidden="true">
