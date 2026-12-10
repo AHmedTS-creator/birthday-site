@@ -4,242 +4,166 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#100b24">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="A little rain of love, made especially for Besela.">
   <title>A Little Rain of Love — For Besela 💜</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --night: #100b24;
-      --night-2: #19102f;
-      --lavender: #d8c2ff;
-      --purple: #b99beF;
-      --pink: #f4c8e8;
-      --text: #fbf7ff;
-      --muted: #c9b9dc;
-      --glass: rgba(29, 18, 53, .72);
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--night); color: var(--text); }
+    :root { --night:#100b24; --text:#fbf7ff; --muted:#c9b9dc; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--night); color:var(--text); }
     body {
-      min-height: 100svh; overflow-x: hidden; font-family: Cairo, system-ui, sans-serif;
+      min-height:100svh; overflow-x:hidden; font-family:Cairo, system-ui, sans-serif;
       background:
-        radial-gradient(ellipse at 50% 5%, rgba(117, 75, 161, .28), transparent 42%),
-        radial-gradient(ellipse at 12% 75%, rgba(91, 54, 143, .16), transparent 36%),
-        linear-gradient(180deg, #100b24 0%, #17102d 58%, #0d091d 100%);
+        radial-gradient(ellipse at 50% 0%, rgba(117,75,161,.32), transparent 45%),
+        radial-gradient(ellipse at 10% 80%, rgba(91,54,143,.2), transparent 40%),
+        radial-gradient(ellipse at 92% 60%, rgba(150,80,160,.12), transparent 38%),
+        linear-gradient(180deg,#100b24 0%,#17102d 58%,#0d091d 100%);
     }
-    button { font: inherit; }
-    .sky, .sky::before, .sky::after { position: fixed; inset: 0; pointer-events: none; }
-    .sky { z-index: 0; overflow: hidden; }
-    .stars {
-      position: absolute; inset: 0;
-      background-image:
-        radial-gradient(1px 1px at 8% 16%, #fff 99%, transparent),
-        radial-gradient(1.5px 1.5px at 18% 42%, #e8d8ff 99%, transparent),
-        radial-gradient(1px 1px at 27% 11%, #fff 99%, transparent),
-        radial-gradient(2px 2px at 39% 27%, #d9c2ff 99%, transparent),
-        radial-gradient(1px 1px at 53% 13%, #fff 99%, transparent),
-        radial-gradient(1.5px 1.5px at 68% 34%, #f4d8ff 99%, transparent),
-        radial-gradient(1px 1px at 79% 17%, #fff 99%, transparent),
-        radial-gradient(1.5px 1.5px at 91% 46%, #e6d5ff 99%, transparent),
-        radial-gradient(1px 1px at 13% 72%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 88% 78%, #fff 99%, transparent);
-      background-size: 100% 100%; opacity: .7;
-      animation: twinkle 5s ease-in-out infinite alternate;
-    }
-    .shooting-star {
-      position: absolute; width: 120px; height: 2px; border-radius: 50%;
-      background: linear-gradient(90deg, transparent, #fff, #d9baff, transparent);
-      filter: drop-shadow(0 0 5px #c7a3ff);
-      transform: rotate(-28deg); opacity: 0; animation: meteor 8s linear infinite;
-    }
-    .shooting-star.one { top: 15%; left: -15%; animation-delay: 1s; }
-    .shooting-star.two { top: 38%; left: -20%; width: 85px; animation-delay: 5s; animation-duration: 10s; }
-    .shooting-star.three { top: 8%; left: -18%; width: 65px; animation-delay: 7s; animation-duration: 11s; }
+    button { font:inherit; }
+    h1, h2, p { margin-top:0; }
+    .hidden { display:none !important; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* Sky */
+    .sky { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    .sky canvas { position:absolute; inset:0; width:100%; height:100%; }
+    .shooting-star { position:absolute; width:120px; height:2px; border-radius:50%; background:linear-gradient(90deg,transparent,#fff,#d9baff,transparent); filter:drop-shadow(0 0 5px #c7a3ff); opacity:0; animation:meteor 8s linear infinite; }
+    .shooting-star.one { top:15%; left:-15%; animation-delay:1s; }
+    .shooting-star.two { top:38%; left:-20%; width:85px; animation-delay:5s; animation-duration:10s; }
+    .shooting-star.three { top:8%; left:-18%; width:65px; animation-delay:7s; animation-duration:11s; }
     @keyframes meteor {
-      0%, 65% { opacity: 0; transform: translate3d(0,0,0) rotate(-28deg); }
-      68% { opacity: .9; }
-      82% { opacity: 0; transform: translate3d(125vw, 58vh, 0) rotate(-28deg); }
-      100% { opacity: 0; }
+      0%,65% { opacity:0; transform:translate3d(0,0,0) rotate(-28deg); }
+      68% { opacity:.9; }
+      82% { opacity:0; transform:translate3d(125vw,58vh,0) rotate(-28deg); }
+      100% { opacity:0; }
     }
-    @keyframes twinkle { from { opacity: .42; } to { opacity: .9; } }
-    .screen {
-      position: relative; z-index: 1; min-height: 100svh; display: none;
-      align-items: center; justify-content: center; padding: 34px 20px;
-    }
-    .screen.active { display: flex; animation: screenIn .85s ease both; }
-    @keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* Screens */
+    .screen { position:relative; z-index:1; min-height:100svh; display:none; align-items:center; justify-content:center; padding:34px 20px; }
+    .screen.active { display:flex; animation:screenIn .85s ease both; }
+    @keyframes screenIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
     .welcome-card {
-      width: min(650px, 100%); text-align: center; padding: clamp(28px, 6vw, 58px) 24px;
-      border: 1px solid rgba(211, 185, 255, .22); border-radius: 32px;
-      background: linear-gradient(145deg, rgba(40, 25, 68, .74), rgba(18, 12, 37, .76));
-      box-shadow: 0 25px 90px rgba(0,0,0,.28), 0 0 65px rgba(160, 115, 224, .1);
-      backdrop-filter: blur(12px);
+      width:min(650px,100%); text-align:center; padding:clamp(28px,6vw,58px) 24px;
+      border:1px solid rgba(211,185,255,.22); border-radius:32px;
+      background:linear-gradient(145deg,rgba(40,25,68,.62),rgba(18,12,37,.66));
+      box-shadow:0 25px 90px rgba(0,0,0,.28), 0 0 65px rgba(160,115,224,.1);
+      -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
     }
-    .eyebrow { color: #cdb5f3; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
-    h1, h2, p { margin-top: 0; }
-    .welcome-title {
-      font: 400 clamp(39px, 8vw, 67px)/1.12 "DM Serif Display", Georgia, serif;
-      margin: 18px 0 12px; color: #f6eaff; text-shadow: 0 0 32px rgba(196, 156, 255, .35);
-    }
-    .welcome-title span { color: #d9bfff; }
-    .intro-copy { color: var(--muted); font-size: 15px; line-height: 2; max-width: 470px; margin: 0 auto 25px; }
-    .primary-btn, .quiet-btn {
-      border: 1px solid rgba(230, 208, 255, .42); border-radius: 999px; cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .primary-btn {
-      padding: 13px 25px; color: #28183e; font-weight: 700;
-      background: linear-gradient(110deg, #eadcff, #c6a5ef 58%, #f0cde8);
-      box-shadow: 0 8px 30px rgba(184, 143, 235, .25);
-    }
-    .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(184, 143, 235, .38); }
-    .quiet-btn { background: rgba(255,255,255,.06); color: #e8dbf8; padding: 10px 19px; }
-    .quiet-btn:hover { background: rgba(255,255,255,.12); }
-    .mini-heart { display: block; font-size: 30px; margin-bottom: 14px; filter: drop-shadow(0 0 14px #c69aff); animation: heartbeat 2.2s ease-in-out infinite; }
-    @keyframes heartbeat { 50% { transform: scale(1.12); } }
+    .eyebrow { color:#cdb5f3; font-size:11px; letter-spacing:3px; text-transform:uppercase; }
+    .welcome-title { font:400 clamp(39px,8vw,67px)/1.12 "DM Serif Display",Georgia,serif; margin:18px 0 12px; color:#f6eaff; text-shadow:0 0 32px rgba(196,156,255,.35); }
+    .welcome-title span { color:#d9bfff; }
+    .intro-copy { color:var(--muted); font-size:15px; line-height:2; max-width:470px; margin:0 auto 25px; }
+    .primary-btn, .quiet-btn { border:1px solid rgba(230,208,255,.42); border-radius:999px; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .primary-btn { padding:13px 25px; color:#28183e; font-weight:700; background:linear-gradient(110deg,#eadcff,#c6a5ef 58%,#f0cde8); box-shadow:0 8px 30px rgba(184,143,235,.25); }
+    .primary-btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(184,143,235,.38); }
+    .quiet-btn { background:rgba(255,255,255,.07); color:#e8dbf8; padding:10px 19px; }
+    .quiet-btn:hover { background:rgba(255,255,255,.14); }
+    .mini-heart { display:block; font-size:30px; margin-bottom:14px; filter:drop-shadow(0 0 14px #c69aff); animation:heartbeat 2.2s ease-in-out infinite; }
+    @keyframes heartbeat { 50% { transform:scale(1.12); } }
 
     /* Rain scene */
-    #rainScreen { align-items: stretch; padding: 0; overflow: hidden; }
-    .rain-world { position: relative; width: 100%; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
-    .rain-heading { position: relative; z-index: 4; width: 100%; text-align: center; padding: max(28px, env(safe-area-inset-top)) 18px 0; }
-    .rain-heading h1 { font: 400 clamp(31px, 6vw, 48px)/1.2 "DM Serif Display", Georgia, serif; color: #f2e7ff; margin: 8px 0 6px; }
-    .rain-heading p { color: #cbbbe0; font-size: 13px; margin: 0; line-height: 1.8; }
-    .progress-wrap { position: relative; z-index: 4; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #d9c9ef; font-size: 12px; }
-    .progress-track { width: 112px; height: 5px; background: rgba(255,255,255,.13); border-radius: 20px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #bd9bea, #f1c9e9); border-radius: inherit; transition: width .35s ease; }
-    .sound-chip { border: 1px solid rgba(224,204,255,.22); border-radius: 999px; background: rgba(255,255,255,.05); color: #ddccef; padding: 4px 9px; font-size: 10px; cursor: pointer; }
-    .cloud-wrap { position: relative; z-index: 3; width: min(390px, 84vw); height: 190px; margin-top: 14px; flex: 0 0 auto; }
-    .cloud {
-      position: absolute; left: 50%; top: 35px; transform: translateX(-50%);
-      width: 78%; height: 91px; border-radius: 60px;
-      background: linear-gradient(180deg, #f1e8ff 0%, #d9c5f3 52%, #c5a9e8 100%);
-      filter: drop-shadow(0 12px 24px rgba(188, 147, 239, .2));
-      animation: cloudFloat 5s ease-in-out infinite;
-    }
-    .cloud::before, .cloud::after {
-      content: ""; position: absolute; bottom: 30px; border-radius: 50%;
-      background: linear-gradient(180deg, #f5edff, #d8c3f0 82%);
-    }
-    .cloud::before { width: 122px; height: 122px; left: 37px; }
-    .cloud::after { width: 93px; height: 93px; right: 36px; bottom: 38px; }
-    .cloud-front {
-      position: absolute; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%);
-      width: 100%; height: 65px; border-radius: 55px;
-      background: linear-gradient(180deg, #e7d8f8, #cbb3e9);
-      box-shadow: inset 0 -8px 12px rgba(128, 87, 169, .08);
-    }
-    .cloud-shine {
-      position: absolute; z-index: 3; left: 25%; top: 52px; width: 35%; height: 10px;
-      border-radius: 50%; background: rgba(255,255,255,.55); filter: blur(7px);
-    }
-    @keyframes cloudFloat { 0%,100% { margin-top: 0; } 50% { margin-top: -9px; } }
-    .rain-field {
-      position: absolute; z-index: 2; left: 0; right: 0; top: 260px; bottom: 0;
-      overflow: hidden; pointer-events: none;
-    }
+    #rainScreen { align-items:stretch; padding:0; overflow:hidden; }
+    .rain-world { position:relative; width:100%; min-height:100svh; overflow:hidden; display:flex; flex-direction:column; align-items:center; }
+    .rain-heading { position:relative; z-index:4; width:100%; text-align:center; padding:max(28px,env(safe-area-inset-top)) 18px 0; }
+    .rain-heading h1 { font:400 clamp(31px,6vw,48px)/1.2 "DM Serif Display",Georgia,serif; color:#f2e7ff; margin:8px 0 6px; }
+    .rain-heading p { color:#cbbbe0; font-size:13px; margin:0; line-height:1.8; }
+    .progress-wrap { margin-top:15px; display:flex; align-items:center; justify-content:center; gap:10px; color:#d9c9ef; font-size:12px; }
+    .progress-track { width:112px; height:5px; background:rgba(255,255,255,.13); border-radius:20px; overflow:hidden; }
+    .progress-fill { display:block; height:100%; width:0%; background:linear-gradient(90deg,#bd9bea,#f1c9e9); border-radius:inherit; transition:width .35s ease; }
+    .sound-chip { border:1px solid rgba(224,204,255,.22); border-radius:999px; background:rgba(255,255,255,.05); color:#ddccef; padding:4px 9px; font-size:10px; cursor:pointer; }
+
+    .cloud-wrap { position:relative; z-index:3; width:min(380px,88vw); aspect-ratio:360/170; margin-top:6px; flex:0 0 auto; }
+    .cloud { width:100%; height:100%; overflow:visible; animation:cloudFloat 6s ease-in-out infinite; }
+    @keyframes cloudFloat { 50% { transform:translateY(-8px); } }
+    .cloud .tw { animation:twinkle 2.4s ease-in-out infinite alternate; }
+    .cloud .tw:nth-of-type(2) { animation-delay:.8s; }
+    .cloud .tw:nth-of-type(3) { animation-delay:1.5s; }
+    @keyframes twinkle { from { opacity:.25; } to { opacity:1; } }
+
+    .rain-field { position:absolute; z-index:2; left:0; right:0; top:260px; bottom:0; overflow:hidden; pointer-events:none; --fall:520px; }
     .drop {
-      --x: 50%; --delay: 0s; --duration: 4s; --drift: 0px;
-      position: absolute; left: var(--x); top: -54px; pointer-events: auto;
-      width: 42px; height: 58px; padding: 0; border: 0; background: transparent; cursor: pointer;
-      transform: translateX(-50%); animation: dropFall var(--duration) linear var(--delay) infinite;
-      filter: drop-shadow(0 0 9px rgba(193, 157, 255, .5));
-      -webkit-tap-highlight-color: transparent;
+      --x:50%; --d:0s; --t:8s; --dr:0px; --s:1; --ry:30%;
+      position:absolute; left:var(--x); top:0; width:48px; height:64px; margin-left:-24px; padding:0; border:0; background:none; cursor:pointer;
+      display:grid; place-items:center; pointer-events:auto; will-change:transform;
+      animation:fall var(--t) linear var(--d) infinite; -webkit-tap-highlight-color:transparent;
     }
-    .drop::before {
-      content: ""; position: absolute; left: 9px; top: 6px; width: 25px; height: 39px;
-      border-radius: 58% 42% 55% 45% / 65% 65% 35% 35%;
-      transform: rotate(2deg);
-      background: linear-gradient(135deg, rgba(255,255,255,.92) 0%, rgba(223,202,255,.78) 27%, rgba(173,133,226,.83) 67%, rgba(242,213,255,.96) 100%);
-      border: 1px solid rgba(255,255,255,.78);
-      box-shadow: inset -5px -5px 9px rgba(105,67,154,.2), inset 4px 4px 7px rgba(255,255,255,.72), 0 0 15px rgba(190,151,255,.38);
-      transition: transform .2s ease, opacity .2s ease;
+    .drop svg { width:calc(25px*var(--s)); height:calc(35px*var(--s)); overflow:visible; filter:drop-shadow(0 0 8px rgba(158,108,235,.8)); transition:transform .2s ease; }
+    .drop:hover svg, .drop:focus-visible svg { transform:scale(1.18); }
+    .drop:focus-visible { outline:2px solid #fff; outline-offset:-6px; border-radius:50%; }
+    .drop.discovered { animation-play-state:paused; pointer-events:none; }
+    .drop.discovered svg { animation:pop .42s ease forwards; }
+    @keyframes fall {
+      0% { transform:translate3d(0,-70px,0) rotate(-4deg); opacity:0; }
+      8% { opacity:1; }
+      50% { transform:translate3d(var(--dr),calc(var(--fall)*.5),0) rotate(4deg); }
+      92% { opacity:1; }
+      100% { transform:translate3d(0,calc(var(--fall) + 10px),0) rotate(-3deg); opacity:0; }
     }
-    .drop::after {
-      content: ""; position: absolute; width: 5px; height: 12px; left: 16px; top: 14px;
-      border-radius: 50%; background: rgba(255,255,255,.85); filter: blur(.4px); transform: rotate(18deg);
-    }
-    .drop:hover::before, .drop:focus-visible::before { transform: scale(1.2) rotate(8deg); }
-    .drop:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
-    .drop.discovered { animation: dropPop .42s ease forwards; pointer-events: none; }
-    @keyframes dropFall {
-      0% { top: -65px; transform: translateX(-50%) translateX(0) rotate(-5deg); }
-      48% { transform: translateX(-50%) translateX(var(--drift)) rotate(5deg); }
-      100% { top: calc(100% + 70px); transform: translateX(-50%) translateX(0) rotate(-4deg); }
-    }
-    @keyframes dropPop { 0% { opacity: 1; transform: translateX(-50%) scale(1); } 45% { opacity: 1; transform: translateX(-50%) scale(1.65); filter: brightness(1.8); } 100% { opacity: 0; transform: translateX(-50%) scale(.2); } }
-    .rain-instruction {
-      position: absolute; z-index: 4; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-      width: min(90%, 430px); text-align: center; padding: 11px 15px; border-radius: 20px;
-      background: rgba(25, 15, 46, .68); border: 1px solid rgba(210, 184, 247, .17);
-      color: #d8c8eb; font-size: 12px; backdrop-filter: blur(10px);
-    }
-    .rain-instruction strong { color: #f3e7ff; font-weight: 600; }
-    .sparkle { position: absolute; pointer-events: none; color: #f4ddff; text-shadow: 0 0 12px #d6b1ff; animation: sparkleOut .8s ease forwards; }
-    @keyframes sparkleOut { to { opacity: 0; transform: translateY(-35px) scale(1.7) rotate(35deg); } }
+    @keyframes pop { 45% { opacity:1; transform:scale(1.7); filter:brightness(1.8); } 100% { opacity:0; transform:scale(.2); } }
+
+    .rain-instruction { position:absolute; z-index:4; bottom:max(22px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(90%,430px); text-align:center; padding:11px 15px; border-radius:20px; background:rgba(25,15,46,.68); border:1px solid rgba(210,184,247,.17); color:#d8c8eb; font-size:12px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); pointer-events:none; }
+    .rain-instruction strong { color:#f3e7ff; font-weight:600; }
+    .skip-btn { position:absolute; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(max(22px,env(safe-area-inset-bottom)) + 62px); font-size:13px; }
+    .sparkle { position:fixed; z-index:30; pointer-events:none; color:#f4ddff; text-shadow:0 0 12px #d6b1ff; animation:sparkleOut .8s ease forwards; }
+    @keyframes sparkleOut { to { opacity:0; transform:translateY(-35px) scale(1.7) rotate(35deg); } }
 
     /* Message modal */
-    .modal-backdrop {
-      position: fixed; z-index: 20; inset: 0; display: none; align-items: center; justify-content: center;
-      padding: 20px; background: rgba(7, 4, 17, .66); backdrop-filter: blur(9px);
-    }
-    .modal-backdrop.open { display: flex; animation: screenIn .25s ease both; }
-    .message-card {
-      position: relative; width: min(470px, 100%); padding: 33px 25px 26px; text-align: center;
-      border-radius: 28px; border: 1px solid rgba(226, 203, 255, .48);
-      background: radial-gradient(circle at 50% 0%, rgba(142, 102, 190, .3), transparent 55%), linear-gradient(145deg, #2b1c45, #17102c 75%);
-      box-shadow: 0 22px 80px rgba(0,0,0,.5), 0 0 45px rgba(182, 140, 235, .16);
-      animation: cardIn .45s cubic-bezier(.2,1.3,.4,1) both;
-    }
-    @keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(.9); } to { opacity: 1; transform: none; } }
-    .close-modal {
-      position: absolute; top: 12px; right: 13px; width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); color: #f4eaff; cursor: pointer;
-    }
-    .message-icon { font-size: 31px; margin-bottom: 10px; filter: drop-shadow(0 0 12px rgba(205,166,255,.65)); }
-    .message-category { color: #cbb0ef; letter-spacing: 2px; font-size: 10px; text-transform: uppercase; margin-bottom: 10px; }
-    .message-title { color: #f5eaff; font: 400 30px/1.2 "DM Serif Display", Georgia, serif; margin: 0 0 16px; }
-    .message-text { color: #e8ddf5; font-size: 16px; line-height: 2.05; margin: 0 0 22px; }
-    .message-foot { color: #bca4d9; font-size: 11px; letter-spacing: 1px; }
-    .modal-actions { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+    .modal-backdrop { position:fixed; z-index:20; inset:0; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(7,4,17,.66); -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px); }
+    .modal-backdrop.open { display:flex; animation:screenIn .25s ease both; }
+    .message-card { position:relative; width:min(470px,100%); padding:33px 25px 26px; text-align:center; border-radius:28px; border:1px solid rgba(226,203,255,.48); background:radial-gradient(circle at 50% 0%,rgba(142,102,190,.3),transparent 55%),linear-gradient(145deg,#2b1c45,#17102c 75%); box-shadow:0 22px 80px rgba(0,0,0,.5), 0 0 45px rgba(182,140,235,.16); animation:cardIn .45s cubic-bezier(.2,1.3,.4,1) both; }
+    @keyframes cardIn { from { opacity:0; transform:translateY(22px) scale(.9); } to { opacity:1; transform:none; } }
+    .close-modal { position:absolute; top:12px; right:13px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:#f4eaff; cursor:pointer; }
+    .message-icon { font-size:31px; margin-bottom:10px; filter:drop-shadow(0 0 12px rgba(205,166,255,.65)); }
+    .message-category { color:#cbb0ef; letter-spacing:2px; font-size:10px; text-transform:uppercase; margin-bottom:10px; }
+    .message-title { color:#f5eaff; font:400 30px/1.2 "DM Serif Display",Georgia,serif; margin:0 0 16px; }
+    .message-text { color:#e8ddf5; font-size:16px; line-height:2.05; margin:0 0 22px; }
+    .message-foot { color:#bca4d9; font-size:11px; letter-spacing:1px; margin-bottom:14px; }
+    .modal-actions { display:flex; justify-content:center; }
 
     /* Finale */
-    #finaleScreen { text-align: center; }
-    .finale-card { width: min(700px, 100%); padding: clamp(28px, 6vw, 55px) 22px; }
-    .cake { font-size: 57px; margin: 15px 0; filter: drop-shadow(0 0 18px rgba(255,194,232,.45)); animation: heartbeat 2.2s infinite; }
-    .finale-title { font: 400 clamp(42px, 9vw, 74px)/1.08 "DM Serif Display", Georgia, serif; color: #f8eaff; margin: 12px 0 17px; text-shadow: 0 0 35px rgba(206,164,255,.4); }
-    .finale-title span { color: #f4c8e8; }
-    .finale-copy { max-width: 550px; margin: 0 auto 17px; color: #e5d8f2; line-height: 2.1; font-size: 15px; }
-    .finale-english { color: #d7c0f0; font: italic 17px/1.8 "DM Serif Display", Georgia, serif; margin: 19px auto; max-width: 520px; }
-    .signature { color: #f1cce8; font: italic 19px "DM Serif Display", Georgia, serif; margin: 23px 0 0; }
-    .finale-hearts { font-size: 22px; letter-spacing: 10px; margin: 12px 0 18px; animation: twinkle 2s infinite alternate; }
-    .finale-actions { margin-top: 27px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .hidden { display: none !important; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    @media (max-width: 600px) {
-      .rain-heading { padding-top: max(22px, env(safe-area-inset-top)); }
-      .rain-heading h1 { font-size: 35px; }
-      .cloud-wrap { margin-top: 8px; height: 165px; width: min(350px, 91vw); }
-      .cloud { top: 28px; height: 82px; }
-      .cloud::before { width: 108px; height: 108px; left: 27px; }
-      .cloud::after { width: 83px; height: 83px; right: 29px; bottom: 35px; }
-      .cloud-front { height: 58px; }
-      .rain-field { top: 226px; }
-      .drop { width: 38px; height: 54px; }
-      .message-card { padding: 31px 20px 23px; }
-      .message-title { font-size: 27px; }
-      .message-text { font-size: 15px; }
-      .rain-instruction { bottom: max(15px, env(safe-area-inset-bottom)); }
+    #finaleScreen { text-align:center; }
+    .finale-card { width:min(700px,100%); padding:clamp(28px,6vw,55px) 22px; }
+    .cake { font-size:57px; margin:15px 0; filter:drop-shadow(0 0 18px rgba(255,194,232,.45)); animation:heartbeat 2.2s infinite; }
+    .finale-title { font:400 clamp(42px,9vw,74px)/1.08 "DM Serif Display",Georgia,serif; color:#f8eaff; margin:12px 0 17px; text-shadow:0 0 35px rgba(206,164,255,.4); }
+    .finale-title span { color:#f4c8e8; }
+    .finale-copy { max-width:550px; margin:0 auto 17px; color:#e5d8f2; line-height:2.1; font-size:15px; }
+    .finale-english { color:#d7c0f0; font:italic 17px/1.8 "DM Serif Display",Georgia,serif; margin:19px auto; max-width:520px; }
+    .signature { color:#f1cce8; font:italic 19px "DM Serif Display",Georgia,serif; margin:23px 0 0; }
+    .finale-hearts { font-size:22px; letter-spacing:10px; margin:12px 0 18px; animation:twinkle 2s infinite alternate; }
+    .finale-actions { margin-top:27px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+
+    @media (max-width:600px) {
+      .rain-heading h1 { font-size:35px; }
+      .message-card { padding:31px 20px 23px; }
+      .message-title { font-size:27px; }
+      .message-text { font-size:15px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    @media (prefers-reduced-motion:reduce) {
+      .shooting-star { display:none; }
+      .cloud, .cloud .tw, .mini-heart, .cake, .finale-hearts { animation:none; }
+      .drop { animation:none; top:var(--ry); }
     }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="dg" x1=".2" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#f6eeff"/><stop offset=".35" stop-color="#cfaaf7"/><stop offset=".75" stop-color="#9763e0"/><stop offset="1" stop-color="#d98fe6"/>
+      </linearGradient>
+      <symbol id="dropSym" viewBox="0 0 24 34">
+        <path d="M12 1.5C12 1.5 2.5 14 2.5 22a9.5 9.5 0 0 0 19 0C21.5 14 12 1.5 12 1.5z" fill="url(#dg)" stroke="#fff" stroke-opacity=".75" stroke-width=".8"/>
+        <ellipse cx="8" cy="19" rx="2" ry="4.2" fill="#fff" opacity=".8" transform="rotate(14 8 19)"/>
+        <path d="M12 29c-2.6-1.8-4-3-4-4.6a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 1.6-1.4 2.8-4 4.6z" fill="#fff" opacity=".6"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <div class="sky" aria-hidden="true">
-    <div class="stars"></div>
+    <canvas id="stars"></canvas>
     <i class="shooting-star one"></i><i class="shooting-star two"></i><i class="shooting-star three"></i>
   </div>
 
@@ -249,27 +173,49 @@
         <span class="mini-heart">☁️</span>
         <div class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
         <h1 class="welcome-title">A Little Rain<br><span>of Love</span></h1>
-        <p class="intro-copy">Hey, Besela...<br>I made a tiny little world for you.<br>There are a few things I wanted you to know, and I thought I'd let the sky tell you. 💜</p>
+        <p class="intro-copy">Hey, Besela...<br>I made a tiny little world for you.<br>There are a few things I wanted you to know, and I thought I’d let the sky tell you. 💜</p>
         <button class="primary-btn" id="beginBtn">Open your little surprise ✨</button>
       </div>
     </section>
 
     <section class="screen" id="rainScreen">
-      <div class="rain-world">
+      <div class="rain-world" id="rainWorld">
         <header class="rain-heading">
           <div class="eyebrow">A LITTLE WORLD, JUST FOR YOU</div>
           <h1>A Rain of Feelings</h1>
           <p>Some things are better felt than said... so I made them rain.</p>
           <div class="progress-wrap">
-            <span id="progressText">0 / 30 discovered</span>
-            <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span><button class="sound-chip" id="rainSoundBtn" aria-pressed="false">♫ Sound off</button>
+            <span id="progressText">0 / 31 discovered</span>
+            <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span>
+            <button class="sound-chip" id="rainSoundBtn" aria-pressed="false">♫ Sound off</button>
           </div>
         </header>
-        <div class="cloud-wrap" aria-hidden="true">
-          <div class="cloud"></div><div class="cloud-front"></div><div class="cloud-shine"></div>
+        <div class="cloud-wrap" id="cloudWrap" aria-hidden="true">
+          <svg class="cloud" viewBox="0 0 360 170">
+            <defs>
+              <linearGradient id="cgFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf8ff"/><stop offset=".55" stop-color="#e6d6fa"/><stop offset="1" stop-color="#c4a3ee"/></linearGradient>
+              <linearGradient id="cgBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcc8f6"/><stop offset="1" stop-color="#9f7dd6"/></linearGradient>
+              <filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+              <filter id="soft2"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <ellipse cx="180" cy="112" rx="165" ry="46" fill="#b88cf2" opacity=".4" filter="url(#soft)"/>
+            <g fill="url(#cgBack)">
+              <circle cx="98" cy="92" r="40"/><circle cx="262" cy="94" r="38"/><circle cx="180" cy="58" r="56"/>
+            </g>
+            <g fill="url(#cgFront)">
+              <circle cx="72" cy="114" r="32"/><circle cx="140" cy="88" r="46"/><circle cx="216" cy="84" r="50"/><circle cx="288" cy="112" r="33"/>
+              <rect x="64" y="110" width="232" height="42" rx="21"/>
+            </g>
+            <ellipse cx="150" cy="62" rx="44" ry="9" fill="#fff" opacity=".55" filter="url(#soft2)"/>
+            <ellipse cx="180" cy="148" rx="110" ry="6" fill="#8b64c2" opacity=".22" filter="url(#soft2)"/>
+            <text class="tw" x="48" y="48" font-size="15" fill="#fff">✦</text>
+            <text class="tw" x="308" y="62" font-size="12" fill="#f4d8ff">✧</text>
+            <text class="tw" x="268" y="28" font-size="10" fill="#fff">✦</text>
+          </svg>
         </div>
         <div class="rain-field" id="rainField" aria-label="Clickable magical raindrops"></div>
-        <div class="rain-instruction" id="rainInstruction"><strong>Tap any glowing raindrop</strong> to discover a little message made for you. 💜</div>
+        <button class="quiet-btn skip-btn hidden" id="skipBtn">Skip to the end ✨</button>
+        <div class="rain-instruction" id="rainInstruction" tabindex="-1"><strong>Tap any glowing raindrop</strong> to discover a little message made for you. 💜</div>
         <div class="sr-only" aria-live="polite" id="liveStatus">The magical rain has started.</div>
       </div>
     </section>
@@ -279,8 +225,8 @@
         <div class="eyebrow">ONE LAST THING...</div>
         <div class="cake">🎂</div>
         <h1 class="finale-title">Happy Birthday,<br><span>Besela!</span> 💜</h1>
-        <p class="finale-copy">كل سنة وإنتي طيبة يا Besela، وكل سنة وإنتي جميلة بروحك وضحكتك وتفاصيلك اللي بتخليكي مميزة.</p>
-        <p class="finale-copy">أتمنى السنة الجديدة من عمرك تكون مليانة فرحة ونجاح وراحة بال، وتحققي فيها كل حاجة نفسك فيها، وتفضلي دايمًا محاطة بالحب اللي تستاهليه.</p>
+        <p class="finale-copy" dir="auto">كل سنة وإنتي طيبة يا Besela، وكل سنة وإنتي جميلة بروحك وضحكتك وتفاصيلك اللي بتخليكي مميزة.</p>
+        <p class="finale-copy" dir="auto">أتمنى السنة الجديدة من عمرك تكون مليانة فرحة ونجاح وراحة بال، وتحققي فيها كل حاجة نفسك فيها، وتفضلي دايمًا محاطة بالحب اللي تستاهليه.</p>
         <p class="finale-english">I hope life gives you a thousand reasons to smile, and that every new chapter is kinder and more beautiful than the last.</p>
         <div class="finale-hearts">✦ ♡ ✦ ♡ ✦</div>
         <p class="finale-copy">You deserve all the beautiful things in this world.</p>
@@ -293,13 +239,15 @@
     </section>
   </main>
 
+  <audio id="bgMusic" src="https://github.com/AHmedTS-creator/birthday-site/releases/download/audio/music.mp3" loop preload="auto" aria-hidden="true"></audio>
+
   <div class="modal-backdrop" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
     <article class="message-card">
       <button class="close-modal" id="closeModal" aria-label="Close message">×</button>
       <div class="message-icon" id="messageIcon">💜</div>
       <div class="message-category" id="messageCategory">LOVE DROP</div>
       <h2 class="message-title" id="messageTitle">A little truth...</h2>
-      <p class="message-text" id="messageText"></p>
+      <p class="message-text" id="messageText" dir="auto"></p>
       <div class="message-foot">A LITTLE REMINDER FOR YOU, BESELA</div>
       <div class="modal-actions"><button class="primary-btn" id="anotherBtn">Discover another ✨</button></div>
     </article>
@@ -309,7 +257,8 @@
     const groups = [
       { name: "Love Drops", icon: "💗", messages: [
         ["A little truth...", "في حاجات كتير ممكن متتقالش كل يوم، بس ده مش معناه إنها مش موجودة... إنتي غالية عندي أكتر مما تتخيلي."],
-        ["You are special", "I don't know if you realize how special you are, but trust me, you're one of a kind."],
+        ["A little truth...", "في حاجات كتير ممكن تتغير، بس في حقيقة واحدة مش بتتغير... إنك شخص مميز جدًا بالنسبالي."],
+        ["You are special", "I don’t know if you realize how special you are, but trust me, you’re one of a kind."],
         ["Little things", "يمكن مش كل مرة بعرف أقولك، بس تفاصيلك الصغيرة كلها ليها مكانة كبيرة عندي."],
         ["My favorite feeling", "في ناس وجودها بيخلّي اليوم أحلى من غير ما تعمل أي حاجة... وإنتي من الناس دي."],
         ["Just because...", "مش محتاج مناسبة عشان أقولك إنك غالية عندي، بس حبيت أخلي النهارده مليان بالحاجات اللي تستاهلي تسمعيها."]
@@ -333,10 +282,10 @@
         ["Keep shining", "متسمحيش لأي يوم صعب يخليكي تشكي في نفسك، إنتي أقوى وأقدر مما تتخيلي."],
         ["Your own pace", "مش لازم تسبقي حد، ومش لازم توصلي في نفس الوقت اللي غيرك وصل فيه. Take your time."],
         ["Dream bigger", "أتمنى متبطليش تحلمي، ومتخافيش من أحلامك الكبيرة، يمكن أجمل أيامك لسه جاية."],
-        ["I'm proud of you", "حتى لو مش كل حاجة ماشية زي ما خططتي، أنا فخور بكل خطوة بتحاولي تاخديها."]
+        ["I’m proud of you", "حتى لو مش كل حاجة ماشية زي ما خططتي، أنا فخور بكل خطوة بتحاولي تاخديها."]
       ]},
       { name: "Support Drops", icon: "🧸", messages: [
-        ["It's okay to rest", "مش لازم تكوني قوية طول الوقت، ومن حقك تتعبي وتاخدي وقتك وترتاحي."],
+        ["It’s okay to rest", "مش لازم تكوني قوية طول الوقت، ومن حقك تتعبي وتاخدي وقتك وترتاحي."],
         ["You are not alone", "في الأيام اللي تحسي فيها إن الدنيا تقيلة، افتكري إنك مش لازم تشيلي كل حاجة لوحدك."],
         ["No pressure", "مش مطالبة تثبتي لأي حد إنك تستاهلي الحب والتقدير، إنتي تستاهليهم من غير شروط."],
         ["One day at a time", "خدي كل حاجة واحدة واحدة، ومتحمليش نفسك فوق طاقتها. Tomorrow is another chance."],
@@ -351,86 +300,121 @@
       ]}
     ];
 
-    const allMessages = groups.flatMap((group, groupIndex) =>
-      group.messages.map((message, messageIndex) => ({
-        title: message[0], text: message[1], category: group.name,
-        icon: group.icon, id: groupIndex * 5 + messageIndex
-      }))
-    );
+    let nextId = 0;
+    const allMessages = groups.flatMap((g) => g.messages.map((m) => ({
+      title: m[0], text: m[1], category: g.name, icon: g.icon, id: nextId++
+    })));
 
     const $ = (id) => document.getElementById(id);
     const screens = ["welcomeScreen", "rainScreen", "finaleScreen"];
     const rainField = $("rainField");
     const modal = $("messageModal");
     const discovered = new Set();
-    let currentDrop = null;
-    let soundOn = false;
-    let audioContext = null;
-    let rainNoise = null;
-    let rainGain = null;
+    const TOTAL = allMessages.length, SKIP_AT = 10;
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let soundOn = false, audioContext = null, rainGain = null;
+    const bgMusic = $("bgMusic");
+    const MUSIC_VOLUME = 0.22;
 
-    function showScreen(id) {
-      screens.forEach((screenId) => $(screenId).classList.toggle("active", screenId === id));
+    /* ---- Twinkling starfield (canvas) ---- */
+    const cv = $("stars"), cx = cv.getContext("2d");
+    const tints = ["255,255,255", "232,216,255", "244,216,255", "214,194,255"];
+    let stars = [], W = 0, H = 0;
+    function sizeStars() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.round(W * H / 5200) }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: Math.random() < 0.12 ? 1.4 + Math.random() : 0.4 + Math.random() * 0.9,
+        p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.4,
+        c: tints[(Math.random() * tints.length) | 0]
+      }));
+      drawStars(performance.now());
     }
+    function drawStars(t) {
+      cx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t / 1000 * s.s + s.p));
+        cx.globalAlpha = a; cx.fillStyle = "rgb(" + s.c + ")";
+        cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+        if (s.r > 1.4) {
+          const l = s.r * 4;
+          cx.globalAlpha = a * 0.5; cx.strokeStyle = "rgb(" + s.c + ")"; cx.lineWidth = 0.6;
+          cx.beginPath(); cx.moveTo(s.x - l, s.y); cx.lineTo(s.x + l, s.y); cx.moveTo(s.x, s.y - l); cx.lineTo(s.x, s.y + l); cx.stroke();
+        }
+      }
+    }
+    function loopStars(t) { if (!document.hidden) drawStars(t); requestAnimationFrame(loopStars); }
+    sizeStars();
+    if (!reduceMotion) requestAnimationFrame(loopStars);
+
+    /* ---- UI ---- */
+    function showScreen(id) { screens.forEach((s) => $(s).classList.toggle("active", s === id)); }
 
     function updateProgress() {
       const count = discovered.size;
-      $("progressText").textContent = count + " / 30 discovered";
-      $("progressFill").style.width = (count / 30 * 100) + "%";
-      $("liveStatus").textContent = count + " of 30 messages discovered.";
-      if (count === 30) {
-        $("rainInstruction").innerHTML = "<strong>You found every little message.</strong> Close this last note when you are ready for your birthday wish. 💜";
-      } else {
-        $("rainInstruction").innerHTML = "<strong>Tap any glowing raindrop</strong> to discover a little message made for you. 💜";
-      }
+      $("progressText").textContent = count + " / " + TOTAL + " discovered";
+      $("progressFill").style.width = (count / TOTAL * 100) + "%";
+      $("liveStatus").textContent = count + " of " + TOTAL + " messages discovered.";
+      $("skipBtn").classList.toggle("hidden", count < SKIP_AT || count === TOTAL);
+      $("rainInstruction").innerHTML = count === TOTAL
+        ? "<strong>You found every little message.</strong> Close this last note when you are ready for your birthday wish. 💜"
+        : "<strong>Tap any glowing raindrop</strong> to discover a little message made for you. 💜";
     }
 
-    function createDrop(message, index) {
+    function layoutRain() {
+      const w = $("rainWorld").getBoundingClientRect(), c = $("cloudWrap").getBoundingClientRect();
+      if (!w.height) return;
+      const top = Math.max(0, c.bottom - w.top - 40);
+      rainField.style.top = top + "px";
+      rainField.style.setProperty("--fall", Math.max(200, w.height - top) + "px");
+    }
+
+    const dropSVG = '<svg viewBox="0 0 24 34" aria-hidden="true"><use href="#dropSym"/></svg>';
+    function createDrop(message) {
       const drop = document.createElement("button");
+      const t = 6 + Math.random() * 5;
       drop.type = "button";
       drop.className = "drop";
+      drop.innerHTML = dropSVG;
       drop.setAttribute("aria-label", "Discover a hidden message");
-      const x = 5 + Math.random() * 90;
-      const delay = -(Math.random() * 5);
-      const duration = 3.5 + Math.random() * 3.5;
-      const drift = (Math.random() * 50 - 25).toFixed(0) + "px";
-      drop.style.setProperty("--x", x + "%");
-      drop.style.setProperty("--delay", delay + "s");
-      drop.style.setProperty("--duration", duration + "s");
-      drop.style.setProperty("--drift", drift);
-      drop.dataset.messageId = String(message.id);
+      drop.style.setProperty("--x", (6 + Math.random() * 88) + "%");
+      drop.style.setProperty("--t", t + "s");
+      drop.style.setProperty("--d", (-Math.random() * t) + "s");
+      drop.style.setProperty("--dr", (Math.random() * 50 - 25).toFixed(0) + "px");
+      drop.style.setProperty("--s", (0.82 + Math.random() * 0.36).toFixed(2));
+      drop.style.setProperty("--ry", (Math.random() * 75).toFixed(0) + "%");
       drop.addEventListener("click", () => discoverMessage(message, drop));
       rainField.appendChild(drop);
     }
 
     function seedRain() {
       rainField.innerHTML = "";
-      const shuffled = allMessages.slice().sort(() => Math.random() - 0.5);
-      shuffled.forEach((message, index) => createDrop(message, index));
+      allMessages.slice().sort(() => Math.random() - 0.5).forEach(createDrop);
     }
 
     function makeSparkles(drop) {
-      const rect = drop.getBoundingClientRect();
-      const symbols = ["✦", "✧", "·", "♡"];
+      const r = drop.getBoundingClientRect(), symbols = ["✦", "✧", "·", "♡"];
       for (let i = 0; i < 7; i++) {
-        const sparkle = document.createElement("span");
-        sparkle.className = "sparkle";
-        sparkle.textContent = symbols[i % symbols.length];
-        sparkle.style.left = (rect.left + rect.width / 2 + (Math.random() * 54 - 27)) + "px";
-        sparkle.style.top = (rect.top + rect.height / 2 + (Math.random() * 30 - 15)) + "px";
-        sparkle.style.fontSize = (10 + Math.random() * 12) + "px";
-        document.body.appendChild(sparkle);
-        window.setTimeout(() => sparkle.remove(), 850);
+        const sp = document.createElement("span");
+        sp.className = "sparkle";
+        sp.textContent = symbols[i % symbols.length];
+        sp.style.left = (r.left + r.width / 2 + (Math.random() * 54 - 27)) + "px";
+        sp.style.top = (r.top + r.height / 2 + (Math.random() * 30 - 15)) + "px";
+        sp.style.fontSize = (10 + Math.random() * 12) + "px";
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 850);
       }
     }
 
     function discoverMessage(message, drop) {
       if (discovered.has(message.id)) return;
       discovered.add(message.id);
-      currentDrop = drop;
       drop.classList.add("discovered");
       makeSparkles(drop);
-      window.setTimeout(() => drop.remove(), 430);
+      setTimeout(() => drop.remove(), 430);
       $("messageIcon").textContent = message.icon;
       $("messageCategory").textContent = message.category.toUpperCase();
       $("messageTitle").textContent = message.title;
@@ -442,83 +426,81 @@
 
     function closeMessage() {
       modal.classList.remove("open");
-      if (discovered.size === 30) {
-        window.setTimeout(() => showScreen("finaleScreen"), 650);
-      } else {
-        $("rainInstruction").focus?.();
-      }
+      if (discovered.size === TOTAL) setTimeout(() => showScreen("finaleScreen"), 650);
+      else $("rainInstruction").focus({ preventScroll: true });
     }
 
     function startRain() {
       discovered.clear();
-      updateProgress();
-      seedRain();
       showScreen("rainScreen");
-      if (soundOn) startRainSound();
+      layoutRain();
+      seedRain();
+      updateProgress();
+      if (soundOn) { startMusic(); startRainSound(); }
     }
 
-    $("beginBtn").addEventListener("click", startRain);
+    /* The welcome tap is the visitor's gesture, so the song can start there.
+       Both sound buttons stay the single control for music + rain. */
+    function startMusic() {
+      if (!bgMusic) return;
+      bgMusic.volume = MUSIC_VOLUME;
+      const playing = bgMusic.play();
+      if (playing && typeof playing.catch === "function") playing.catch(() => {});
+    }
+    function stopMusic() { if (bgMusic) bgMusic.pause(); }
+    function applySound() {
+      ["soundBtn", "rainSoundBtn"].forEach((id) => {
+        $(id).textContent = soundOn ? "♫ Sound on" : "♫ Sound off";
+        $(id).setAttribute("aria-pressed", String(soundOn));
+      });
+      if (soundOn) { startMusic(); startRainSound(); } else { stopMusic(); stopRainSound(); }
+    }
+
+    $("beginBtn").addEventListener("click", () => { soundOn = true; applySound(); startRain(); });
     $("closeModal").addEventListener("click", closeMessage);
     $("anotherBtn").addEventListener("click", closeMessage);
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) closeMessage();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && modal.classList.contains("open")) closeMessage();
-    });
-    $("replayBtn").addEventListener("click", () => {
-      modal.classList.remove("open");
-      startRain();
-    });
+    $("skipBtn").addEventListener("click", () => showScreen("finaleScreen"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeMessage(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeMessage(); });
+    $("replayBtn").addEventListener("click", () => { modal.classList.remove("open"); startRain(); });
+    addEventListener("resize", () => { sizeStars(); layoutRain(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutRain);
 
-    // Optional soft rain ambience. It only starts after the visitor turns sound on.
+    /* ---- Optional soft rain ambience (starts only after the visitor turns sound on) ---- */
     function startRainSound() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       if (!audioContext) {
         audioContext = new AudioCtx();
-        const bufferSize = 2 * audioContext.sampleRate;
-        const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+        const size = 2 * audioContext.sampleRate;
+        const buffer = audioContext.createBuffer(1, size, audioContext.sampleRate);
         const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * 0.22;
-        rainNoise = audioContext.createBufferSource();
-        rainNoise.buffer = buffer;
-        rainNoise.loop = true;
+        for (let i = 0; i < size; i++) data[i] = (Math.random() * 2 - 1) * 0.22;
+        const noise = audioContext.createBufferSource();
+        noise.buffer = buffer; noise.loop = true;
         const filter = audioContext.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = 850;
+        filter.type = "lowpass"; filter.frequency.value = 850;
         rainGain = audioContext.createGain();
         rainGain.gain.value = 0;
-        rainNoise.connect(filter);
-        filter.connect(rainGain);
-        rainGain.connect(audioContext.destination);
-        rainNoise.start();
+        noise.connect(filter); filter.connect(rainGain); rainGain.connect(audioContext.destination);
+        noise.start();
       }
       audioContext.resume();
       rainGain.gain.cancelScheduledValues(audioContext.currentTime);
-      rainGain.gain.setTargetAtTime(0.12, audioContext.currentTime, 0.5);
+      rainGain.gain.setTargetAtTime(0.05, audioContext.currentTime, 0.5);
     }
-
     function stopRainSound() {
       if (!audioContext || !rainGain) return;
       rainGain.gain.cancelScheduledValues(audioContext.currentTime);
       rainGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.25);
     }
-
     function toggleSound() {
       soundOn = !soundOn;
-      ["soundBtn", "rainSoundBtn"].forEach((id) => {
-        $(id).textContent = soundOn ? "♫ Sound on" : "♫ Sound off";
-        $(id).setAttribute("aria-pressed", String(soundOn));
-      });
-      if (soundOn) startRainSound();
-      else stopRainSound();
+      applySound();
     }
     $("soundBtn").addEventListener("click", toggleSound);
     $("rainSoundBtn").addEventListener("click", toggleSound);
 
-    // Create a gentle sprinkle of decorative drops around the cloud.
-    seedRain();
     updateProgress();
   </script>
 </body>
