@@ -108,7 +108,8 @@
     .rain-heading p { color: #cbbbe0; font-size: 13px; margin: 0; line-height: 1.8; }
     .progress-wrap { position: relative; z-index: 4; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; color: #d9c9ef; font-size: 12px; }
     .progress-track { width: 112px; height: 5px; background: rgba(255,255,255,.13); border-radius: 20px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #bd9bea, #f1c9e9); border-radius: inherit; transition: width .35s ease; }\n    .sound-chip { border: 1px solid rgba(224,204,255,.22); border-radius: 999px; background: rgba(255,255,255,.05); color: #ddccef; padding: 4px 9px; font-size: 10px; cursor: pointer; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #bd9bea, #f1c9e9); border-radius: inherit; transition: width .35s ease; }
+    .sound-chip { border: 1px solid rgba(224,204,255,.22); border-radius: 999px; background: rgba(255,255,255,.05); color: #ddccef; padding: 4px 9px; font-size: 10px; cursor: pointer; }
     .cloud-wrap { position: relative; z-index: 3; width: min(390px, 84vw); height: 190px; margin-top: 14px; flex: 0 0 auto; }
     .cloud {
       position: absolute; left: 50%; top: 35px; transform: translateX(-50%);
@@ -378,8 +379,7 @@
       $("progressFill").style.width = (count / 30 * 100) + "%";
       $("liveStatus").textContent = count + " of 30 messages discovered.";
       if (count === 30) {
-        $("rainInstruction").innerHTML = "<strong>You found every little message.</strong> One last surprise is waiting for you. 💜";
-        window.setTimeout(() => showScreen("finaleScreen"), 1250);
+        $("rainInstruction").innerHTML = "<strong>You found every little message.</strong> Close this last note when you are ready for your birthday wish. 💜";
       }
     }
 
@@ -440,7 +440,11 @@
 
     function closeMessage() {
       modal.classList.remove("open");
-      $("anotherBtn").focus();
+      if (discovered.size === 30) {
+        window.setTimeout(() => showScreen("finaleScreen"), 650);
+      } else {
+        $("rainInstruction").focus?.();
+      }
     }
 
     function startRain() {
@@ -501,12 +505,15 @@
 
     function toggleSound() {
       soundOn = !soundOn;
-      $("soundBtn").textContent = soundOn ? "♫ Sound on" : "♫ Sound off";
-      $("soundBtn").setAttribute("aria-pressed", String(soundOn));
+      ["soundBtn", "rainSoundBtn"].forEach((id) => {
+        $(id).textContent = soundOn ? "♫ Sound on" : "♫ Sound off";
+        $(id).setAttribute("aria-pressed", String(soundOn));
+      });
       if (soundOn) startRainSound();
       else stopRainSound();
     }
     $("soundBtn").addEventListener("click", toggleSound);
+    $("rainSoundBtn").addEventListener("click", toggleSound);
 
     // Create a gentle sprinkle of decorative drops around the cloud.
     seedRain();
