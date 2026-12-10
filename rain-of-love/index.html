@@ -106,7 +106,7 @@
 
     .rain-instruction { position:absolute; z-index:4; bottom:max(22px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); width:min(90%,430px); text-align:center; padding:11px 15px; border-radius:20px; background:rgba(25,15,46,.68); border:1px solid rgba(210,184,247,.17); color:#d8c8eb; font-size:12px; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); pointer-events:none; }
     .rain-instruction strong { color:#f3e7ff; font-weight:600; }
-    .skip-btn { position:absolute; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(max(22px,env(safe-area-inset-bottom)) + 62px); font-size:13px; }
+    .skip-btn { position:absolute; z-index:6; top:max(8px,env(safe-area-inset-top)); left:10px; right:auto; bottom:auto; transform:none; padding:4px 10px; font-size:10.5px; line-height:1.2; letter-spacing:.2px; border-color:rgba(226,203,255,.26); background:rgba(22,13,42,.5); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
     .sparkle { position:fixed; z-index:30; pointer-events:none; color:#f4ddff; text-shadow:0 0 12px #d6b1ff; animation:sparkleOut .8s ease forwards; }
     @keyframes sparkleOut { to { opacity:0; transform:translateY(-35px) scale(1.7) rotate(35deg); } }
 
@@ -214,7 +214,7 @@
           </svg>
         </div>
         <div class="rain-field" id="rainField" aria-label="Clickable magical raindrops"></div>
-        <button class="quiet-btn skip-btn hidden" id="skipBtn">Skip to the end ✨</button>
+        <button class="quiet-btn skip-btn hidden" id="skipBtn">Skip ✨</button>
         <div class="rain-instruction" id="rainInstruction" tabindex="-1"><strong>Tap any glowing raindrop</strong> to discover a little message made for you. 💜</div>
         <div class="sr-only" aria-live="polite" id="liveStatus">The magical rain has started.</div>
       </div>
@@ -310,7 +310,7 @@
     const rainField = $("rainField");
     const modal = $("messageModal");
     const discovered = new Set();
-    const TOTAL = allMessages.length, SKIP_AT = 10;
+    const TOTAL = allMessages.length, SKIP_AT = 5;
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let soundOn = false, audioContext = null, rainGain = null;
     const bgMusic = $("bgMusic");
